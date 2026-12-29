@@ -160,6 +160,10 @@ Page({
     wx.navigateTo({ url: '/pages/help/help' })
   },
 
+  onCopyPractice() {
+    wx.navigateTo({ url: '/pages/copy/copy' })
+  },
+
   onAudioToggle() {
     const newState = !this.data.audioEnabled
     setAudioEnabled(newState)

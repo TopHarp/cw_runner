@@ -1,0 +1,68 @@
+<view class="container">
+  <view class="header">
+    <text class="title">抄收练习</text>
+    <text class="subtitle">听码 → 抄收 → 对照答案</text>
+  </view>
+
+  <!-- 速度控制 -->
+  <view class="card speed-card">
+    <view class="speed-row">
+      <text class="speed-label">抄收速度</text>
+      <text class="speed-value">{{wpm}} WPM</text>
+    </view>
+    <slider class="speed-slider"
+            min="5"
+            max="40"
+            value="{{wpm}}"
+            show-value
+            activeColor="#e94560"
+            backgroundColor="#0f3460"
+            block-color="#e94560"
+            bindchange="onWpmChange"/>
+  </view>
+
+  <!-- 呼号显示 -->
+  <view class="card display-card">
+    <view class="display-header-row">
+      <text class="display-label">当前电文</text>
+      <view class="answer-toggle" bindtap="onToggleAnswer">
+        <text class="answer-toggle-text">{{showAnswer ? '隐藏答案' : '显示答案'}}</text>
+      </view>
+    </view>
+    <view class="answer-area {{showAnswer ? 'show' : ''}}">
+      <text class="answer-text">{{currentText || '点击下方生成按钮'}}</text>
+      <text class="code-text">{{currentCode}}</text>
+    </view>
+    <view class="answer-mask {{showAnswer ? '' : 'show'}}">
+      <text class="answer-mask-text">答案已隐藏</text>
+    </view>
+  </view>
+
+  <!-- 生成 / 回放 -->
+  <view class="action-row">
+    <button class="btn-generate" bindtap="onGenerate">生成随机呼号</button>
+    <button class="btn-replay {{isPlaying ? 'playing' : ''}}" bindtap="onReplay">
+      {{isPlaying ? '播放中...' : '回放'}}
+    </button>
+  </view>
+
+  <!-- 常用通联语句 -->
+  <view class="phrase-section">
+    <view class="section-header">
+      <text class="section-title">常用通联语句</text>
+      <text class="section-tip">点击即可播放练习</text>
+    </view>
+    <scroll-view class="phrase-scroll" scroll-y enhanced show-scrollbar>
+      <view class="phrase-list">
+        <view class="phrase-item {{selectedIndex === index ? 'selected' : ''}}"
+              wx:for="{{phrases}}"
+              wx:key="index"
+              data-index="{{index}}"
+              bindtap="onPhraseTap">
+          <text class="phrase-text">{{item.label}}</text>
+          <view class="phrase-play">▶</view>
+        </view>
+      </view>
+    </scroll-view>
+  </view>
+</view>

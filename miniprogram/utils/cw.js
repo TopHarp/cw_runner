@@ -356,6 +356,54 @@ class PaddleKeyer {
   }
 }
 
+// ==================== 字母/数字 → 摩尔斯时序 ====================
+
+const MORSE_MAP = {
+  A: '.-', B: '-...', C: '-.-.', D: '-..', E: '.', F: '..-.',
+  G: '--.', H: '....', I: '..', J: '.---', K: '-.-', L: '.-..',
+  M: '--', N: '-.', O: '---', P: '.--.', Q: '--.-', R: '.-.',
+  S: '...', T: '-', U: '..-', V: '...-', W: '.--', X: '-..-',
+  Y: '-.--', Z: '--..',
+  '0': '-----', '1': '.----', '2': '..---', '3': '...--',
+  '4': '....-', '5': '.....', '6': '-....', '7': '--...',
+  '8': '---..', '9': '----.'
+}
+
+/**
+ * 将普通文本转换为程序内部使用的时序字符串
+ * 字母之间用 / 分隔，单词之间用 | 分隔
+ * @param {string} text - 例如 "AB9CDE" 或 "CQ DE"
+ * @returns {string} - 时序字符串，如 ".-/-.../----./-.-./-../."
+ */
+function textToCode(text) {
+  if (!text) return ''
+
+  return text
+    .toUpperCase()
+    .split(/\s+/)
+    .map(word => {
+      return word
+        .split('')
+        .map(char => MORSE_MAP[char] || '')
+        .filter(Boolean)
+        .join('/')
+    })
+    .filter(Boolean)
+    .join('|')
+}
+
+/**
+ * 生成随机业余无线电呼号：AB9CDE（2字母 + 1数字 + 3字母）
+ * @returns {string}
+ */
+function generateRandomCallsign() {
+  const letters = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ'
+  const digits = '0123456789'
+  const pick = (src) => src[Math.floor(Math.random() * src.length)]
+
+  return `${pick(letters)}${pick(letters)}${pick(digits)}${pick(letters)}${pick(letters)}${pick(letters)}`
+}
+
 // ==================== 模块导出 ====================
 
 module.exports = {
@@ -373,5 +421,7 @@ module.exports = {
   activateAudio,
   setWordGapUnits,      // ← 新增导出
   getWordGapUnits,      // ← 新增导出
+  textToCode,
+  generateRandomCallsign,
   PaddleKeyer
 }

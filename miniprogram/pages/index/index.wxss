@@ -20,6 +20,7 @@
 .help-bar {
   display: flex;
   justify-content: flex-end;
+  gap: 16rpx;
   margin-bottom: 8rpx;
 }
 

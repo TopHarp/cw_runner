@@ -1,0 +1,282 @@
+.container {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: #16213e;
+  padding: 24rpx;
+  box-sizing: border-box;
+}
+
+/* ==================== 头部 ==================== */
+
+.header {
+  margin-bottom: 24rpx;
+}
+
+.title {
+  display: block;
+  font-size: 40rpx;
+  font-weight: 700;
+  color: #e94560;
+  margin-bottom: 8rpx;
+}
+
+.subtitle {
+  display: block;
+  font-size: 24rpx;
+  color: #a0a0a0;
+}
+
+/* ==================== 卡片 ==================== */
+
+.card {
+  background-color: #0f3460;
+  border-radius: 16rpx;
+  padding: 24rpx;
+  margin-bottom: 24rpx;
+}
+
+/* ==================== 速度控制 ==================== */
+
+.speed-card {
+  padding-bottom: 16rpx;
+}
+
+.speed-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16rpx;
+}
+
+.speed-label {
+  font-size: 28rpx;
+  color: #fff;
+  font-weight: 600;
+}
+
+.speed-value {
+  font-size: 28rpx;
+  color: #e94560;
+  font-weight: 600;
+}
+
+.speed-slider {
+  width: 100%;
+}
+
+/* ==================== 电文显示 ==================== */
+
+.display-card {
+  position: relative;
+  min-height: 160rpx;
+  display: flex;
+  flex-direction: column;
+}
+
+.display-header-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16rpx;
+}
+
+.display-label {
+  font-size: 28rpx;
+  color: #fff;
+  font-weight: 600;
+}
+
+.answer-toggle {
+  padding: 6rpx 16rpx;
+  background-color: #16213e;
+  border-radius: 8rpx;
+}
+
+.answer-toggle-text {
+  font-size: 22rpx;
+  color: #00d9ff;
+}
+
+.answer-area {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  opacity: 0;
+  transition: opacity 0.2s;
+}
+
+.answer-area.show {
+  opacity: 1;
+}
+
+.answer-mask {
+  position: absolute;
+  top: 72rpx;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.2s;
+}
+
+.answer-mask.show {
+  opacity: 1;
+}
+
+.answer-mask-text {
+  font-size: 28rpx;
+  color: #888;
+}
+
+.answer-text {
+  display: block;
+  font-family: 'Courier New', monospace;
+  font-size: 48rpx;
+  color: #00d9ff;
+  text-align: center;
+  letter-spacing: 4rpx;
+  margin-bottom: 12rpx;
+  word-break: break-all;
+}
+
+.code-text {
+  display: block;
+  font-family: 'Courier New', monospace;
+  font-size: 28rpx;
+  color: #a0a0a0;
+  text-align: center;
+  word-break: break-all;
+}
+
+/* ==================== 生成/回放按钮 ==================== */
+
+.action-row {
+  display: flex;
+  gap: 24rpx;
+  margin-bottom: 24rpx;
+}
+
+.btn-generate,
+.btn-replay {
+  flex: 1;
+  font-size: 32rpx;
+  padding: 28rpx 0;
+  border-radius: 16rpx;
+  text-align: center;
+  line-height: 1;
+}
+
+.btn-generate::after,
+.btn-replay::after {
+  border: none;
+}
+
+.btn-generate {
+  background-color: #e94560;
+  color: #fff;
+}
+
+.btn-generate:active {
+  opacity: 0.8;
+}
+
+.btn-replay {
+  background-color: #16213e;
+  color: #e94560;
+  border: 2rpx solid #e94560;
+}
+
+.btn-replay:active {
+  opacity: 0.8;
+}
+
+.btn-replay.playing {
+  background-color: #0f3460;
+  color: #e94560;
+}
+
+/* ==================== 常用语句列表 ==================== */
+
+.phrase-section {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+
+.section-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16rpx;
+}
+
+.section-title {
+  font-size: 32rpx;
+  font-weight: 600;
+  color: #fff;
+}
+
+.section-tip {
+  font-size: 22rpx;
+  color: #888;
+}
+
+.phrase-scroll {
+  flex: 1;
+  height: 0;
+}
+
+.phrase-list {
+  display: flex;
+  flex-direction: column;
+  gap: 16rpx;
+  padding-bottom: 24rpx;
+}
+
+.phrase-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: #0f3460;
+  border-radius: 12rpx;
+  padding: 24rpx;
+  transition: all 0.2s;
+}
+
+.phrase-item:active {
+  opacity: 0.8;
+}
+
+.phrase-item.selected {
+  background-color: #1a2f52;
+  border: 2rpx solid #e94560;
+}
+
+.phrase-text {
+  flex: 1;
+  font-family: 'Courier New', monospace;
+  font-size: 30rpx;
+  color: #eee;
+  word-break: break-all;
+  margin-right: 16rpx;
+}
+
+.phrase-play {
+  flex-shrink: 0;
+  font-size: 28rpx;
+  color: #e94560;
+  width: 48rpx;
+  height: 48rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #16213e;
+  border-radius: 50%;
+}
