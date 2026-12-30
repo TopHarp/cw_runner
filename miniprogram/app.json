@@ -1,7 +1,9 @@
 {
   "pages": [
     "pages/index/index",
-    "pages/play/play"
+    "pages/play/play",
+    "pages/help/help",
+    "pages/copy/copy"
   ],
   "window": {
     "backgroundTextStyle": "light",

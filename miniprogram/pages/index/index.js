@@ -1,11 +1,11 @@
-const { PaddleKeyer, playCode } = require('../../utils/cw.js')
+const { PaddleKeyer, playCode, setAudioEnabled, activateAudio, DEFAULT_WPM, setWordGapUnits, getWordGapUnits } = require('../../utils/cw.js')
 const { uploadCW, getCWList } = require('../../utils/cloud.js')
 const { CLOUD_ENABLED } = require('../../utils/config.js')
 
 Page({
   data: {
     timingText: '',
-    wpm: 20,
+    wpm: DEFAULT_WPM,
     cwList: [],
     isLeftPressed: false,
     isRightPressed: false,
@@ -17,10 +17,19 @@ Page({
     pageOffset: 0,
     hasMore: true,
     loadMoreStatus: '',
-    loadMoreText: ''
+    loadMoreText: '',
+    // 视觉反馈
+    flashDit: false,
+    flashDah: false,
+    // 侧音开关
+    audioEnabled: false,
+    // 振动开关
+    vibrateEnabled: false,
+    wordGapUnits: getWordGapUnits()    // ← 新增：单词间隔默认值
   },
 
   paddleKeyer: null,
+  audioActivated: false,
 
   async onLoad() {
     // 初始化 Paddle 自动键（等待音频文件加载）
@@ -31,14 +40,26 @@ Page({
           this.setData({ timingText: text })
         },
         onToneStart: (element) => {
-          // 音开始，可添加视觉反馈
+          this.setData({
+            flashDit: element === 'dit',
+            flashDah: element === 'dah'
+          })
         },
         onToneEnd: (element) => {
-          // 音结束
+          this.setData({
+            flashDit: false,
+            flashDah: false
+          })
+        },
+        onVibrate: (element) => {  // 新增振动
+          if (this.data.vibrateEnabled) {
+            this._doVibrate()
+          }
         }
       })
       // 等待音频初始化完成（新 cw.js 使用 init() 方法）
       await this.paddleKeyer.init()
+      setAudioEnabled(false) // 默认静音
       this.setData({ audioReady: true })
     } catch (err) {
       console.error('PaddleKeyer 初始化失败', err)
@@ -53,9 +74,26 @@ Page({
     if (!CLOUD_ENABLED) {
       console.log('[本地模式] 云端存储已关闭，报文仅保存到本地 Mock')
     }
+
+    // 首次使用提示：建议使用振动侧音
+    const hasShownVibrateTip = wx.getStorageSync('cw_vibrate_tip_shown')
+    if (!hasShownVibrateTip) {
+      wx.showModal({
+        title: '使用建议',
+        content: '由于音频有延迟，建议使用振动作为侧音效果最佳，打开页面侧音开关，并且手机设置中开启触摸振动',
+        showCancel: false,
+        confirmText: '知道了',
+        success(res) {
+          if (res.confirm) {
+            wx.setStorageSync('cw_vibrate_tip_shown', true)
+          }
+        }
+      })
+    }
   },
 
   onUnload() {
+    this._stopFastDelete()
     if (this.paddleKeyer) {
       this.paddleKeyer.clear()
     }
@@ -65,8 +103,18 @@ Page({
 
   onLeftPress() {
     if (!this.paddleKeyer || !this.paddleKeyer.isReady()) return
+    this._ensureAudioActivated()
     this.setData({ isLeftPressed: true })
     this.paddleKeyer.pressLeft()
+  },
+
+  _ensureAudioActivated() {
+    if (this.audioActivated) return
+    this.audioActivated = true
+    activateAudio().catch(err => {
+      console.error('音频激活失败', err)
+      this.audioActivated = false
+    })
   },
 
   onLeftRelease() {
@@ -77,8 +125,13 @@ Page({
 
   onRightPress() {
     if (!this.paddleKeyer || !this.paddleKeyer.isReady()) return
+    this._ensureAudioActivated()
     this.setData({ isRightPressed: true })
     this.paddleKeyer.pressRight()
+  },
+
+  onFirstTouch() {
+    this._ensureAudioActivated()
   },
 
   onRightRelease() {
@@ -97,11 +150,46 @@ Page({
     }
   },
 
+  onWordGapChange(e) {    // ← 新增：滑动条改变时调用
+    const units = parseInt(e.detail.value)
+    this.setData({ wordGapUnits: units })
+    setWordGapUnits(units)   // ← 同步修改 cw.js 中的全局值
+  },
+
+  onHelp() {
+    wx.navigateTo({ url: '/pages/help/help' })
+  },
+
+  onCopyPractice() {
+    wx.navigateTo({ url: '/pages/copy/copy' })
+  },
+
+  onAudioToggle() {
+    const newState = !this.data.audioEnabled
+    setAudioEnabled(newState)
+    this.setData({ audioEnabled: newState })
+  },
+
+  onVibrateToggle() {
+    const newState = !this.data.vibrateEnabled
+    this.setData({ vibrateEnabled: newState })
+    wx.showToast({ title: newState ? '振动已开启，需要手机开启“触摸时振动“' : '振动已关闭', icon: 'none' })
+    // 立即测试一次，让用户感知
+    if (newState) {
+      this._doVibrate()
+    }
+  },
+
+  _doVibrate() {
+    wx.vibrateShort()
+  },
+
   onClear() {
+    this._stopFastDelete()
     if (this.paddleKeyer) {
       this.paddleKeyer.clear()
     }
-    this.setData({ timingText: '' })
+    this.setData({ timingText: '', flashDit: false, flashDah: false })
   },
 
   onDelete() {
@@ -113,6 +201,43 @@ Page({
     if (this.paddleKeyer) {
       this.paddleKeyer._cancelGapTimer()
       // 恢复删除后的时序文本
+      this.paddleKeyer.restoreTiming(newText)
+    }
+    this.setData({ timingText: newText })
+  },
+
+  onDeleteLongPress() {
+    this._startFastDelete()
+  },
+
+  onDeleteLongEnd() {
+    this._stopFastDelete()
+  },
+
+  _startFastDelete() {
+    if (this._fastDeleteTimer) return
+    // 先删除一次（长按触发时本身不执行 onDelete，所以这里补一次）
+    this._doFastDeleteTick()
+    this._fastDeleteTimer = setInterval(() => {
+      this._doFastDeleteTick()
+    }, 120)
+  },
+
+  _stopFastDelete() {
+    if (this._fastDeleteTimer) {
+      clearInterval(this._fastDeleteTimer)
+      this._fastDeleteTimer = null
+    }
+  },
+
+  _doFastDeleteTick() {
+    if (!this.data.timingText || this.data.timingText.length === 0) {
+      this._stopFastDelete()
+      return
+    }
+    const newText = this.data.timingText.slice(0, -1)
+    if (this.paddleKeyer) {
+      this.paddleKeyer._cancelGapTimer()
       this.paddleKeyer.restoreTiming(newText)
     }
     this.setData({ timingText: newText })
@@ -212,7 +337,7 @@ Page({
 
     this.setData({ playingId: id })
 
-    playCode(code, wpm || 20)
+    playCode(code, wpm || DEFAULT_WPM)
       .then(() => {
         this.setData({ playingId: '' })
       })

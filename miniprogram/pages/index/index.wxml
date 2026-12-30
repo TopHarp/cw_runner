@@ -1,20 +1,23 @@
-<view class="container">
+<view class="container" bindtouchstart="onFirstTouch">
   <!-- 上半区：实时时序显示 -->
   <view class="display-area">
+    <view class="help-bar">
+      <button class="btn-help" bindtap="onCopyPractice">抄收练习</button>
+      <button class="btn-help" bindtap="onHelp">帮助/留言</button>
+    </view>
     <view class="display-header">
-      <text class="display-title">时序记录</text>
       <view class="display-actions">
         <button class="btn-send {{timingText.length > 0 ? 'active' : ''}}" bindtap="onSend">保存</button>
-        <button class="btn-delete" bindtap="onDelete">删除</button>
+        <button class="btn-delete" bindtap="onDelete" bindlongpress="onDeleteLongPress" bindtouchend="onDeleteLongEnd" bindtouchcancel="onDeleteLongEnd">删除</button>
       </view>
     </view>
     <scroll-view class="timing-scroll" scroll-y enhanced show-scrollbar>
       <text class="timing-text {{timingText.length === 0 ? 'placeholder' : ''}}">
-        {{timingText || '按下电键开始输入...'}}
+        {{timingText || '保存报文所有用户可见：） 强烈推荐振动侧音模式'}}
       </text>
     </scroll-view>
     <view class="wpm-control">
-      <text class="wpm-label">速度</text>
+      <text class="wpm-label">电键速度</text>
       <slider class="wpm-slider" 
               min="5" 
               max="40" 
@@ -25,6 +28,21 @@
               block-color="#e94560"
               bindchange="onWpmChange"/>
       <text class="wpm-value">{{wpm}} WPM</text>
+    </view>
+    <!-- 单词间隔调节：新增 -->
+    <view class="gap-control">
+      <text class="gap-label">报文间隔</text>    <!-- ← 修改：简化文字，与"速度"对应 -->
+      <slider class="gap-slider"
+              min="2" 
+              max="6" 
+              step="1"
+              value="{{wordGapUnits}}" 
+              show-value
+              activeColor="#e94560"
+              backgroundColor="#0f3460"
+              block-color="#e94560"
+              bindchange="onWordGapChange"/>
+      <text class="gap-value">{{wordGapUnits}} unit</text>   <!-- ← 新增：与 wpm-value 对应 -->
     </view>
   </view>
 
@@ -65,8 +83,32 @@
 
   <!-- 下半区：Paddle 电键 -->
   <view class="paddle-area">
-    <view class="paddle-hint">
-      <text>左桨: 点(dit) · 右桨: 划(dah)</text>
+    <!-- 视觉提醒：放在左右桨文字上方 -->
+    <view class="paddle-flash-area">
+      <view class="flash-left {{flashDit ? 'active' : ''}}">
+        <text class="flash-symbol">·</text>
+      </view>
+      <view class="flash-right {{flashDah ? 'active' : ''}}">
+        <text class="flash-symbol">−</text>
+      </view>
+    </view>
+    <!-- 左右桨说明 + 振动/侧音开关：同一行 -->
+    <view class="paddle-hint-row">
+      <view class="paddle-hint">
+        <text>左桨: 点(dit) · 右桨: 划(dah)</text>
+      </view>
+      <view class="vibrate-toggle" bindtap="onVibrateToggle">
+        <text class="toggle-label">振动侧音(推荐)</text>
+        <view class="toggle-switch {{vibrateEnabled ? 'on' : ''}}">
+          <view class="toggle-knob"></view>
+        </view>
+      </view>
+      <view class="audio-toggle" bindtap="onAudioToggle">
+        <text class="toggle-label">音频侧音(不推荐)</text>
+        <view class="toggle-switch {{audioEnabled ? 'on' : ''}}">
+          <view class="toggle-knob"></view>
+        </view>
+      </view>
     </view>
     <view class="paddle-buttons">
       <button class="paddle-left {{isLeftPressed ? 'pressed' : ''}}"
