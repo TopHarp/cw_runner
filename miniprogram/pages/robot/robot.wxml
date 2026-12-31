@@ -1,0 +1,135 @@
+<view class="container" bindtouchstart="onFirstTouch">
+  <view class="header">
+    <text class="title">机器人模式</text>
+    <text class="subtitle">{{robotCallsign ? '对方呼号 ' + robotCallsign : '选择下方按钮开始人机通联'}}</text>
+  </view>
+
+  <!-- 速度控制 -->
+  <view class="card speed-card">
+    <view class="speed-row">
+      <text class="speed-label">抄收速度</text>
+      <text class="speed-value">{{wpm}} WPM</text>
+    </view>
+    <slider class="speed-slider"
+            min="5"
+            max="40"
+            value="{{wpm}}"
+            show-value
+            activeColor="#e94560"
+            backgroundColor="#0f3460"
+            block-color="#e94560"
+            bindchange="onWpmChange"/>
+  </view>
+
+  <!-- 本机呼号与状态 -->
+  <view class="card">
+    <view class="callsign-row">
+      <text class="callsign-label">本机呼号</text>
+      <input class="callsign-input"
+             type="text"
+             value="{{localCallsign}}"
+             maxlength="6"
+             bindinput="onLocalCallsignInput"/>
+      <button class="btn-random" catchtap="onRandomLocalCallsign">随机</button>
+    </view>
+    <view class="status-row">
+      <text class="status-label">当前状态</text>
+      <text class="status-value">{{statusText}}</text>
+    </view>
+  </view>
+
+  <!-- 启动按钮 -->
+  <view class="start-row">
+    <button class="btn-cq" catchtap="onCqCall">CQ 呼叫</button>
+    <button class="btn-receive" catchtap="onReceiveCall">接收呼叫</button>
+    <button class="btn-repeat" catchtap="onRepeat" disabled="{{!lastRobotCode}}">重复</button>
+  </view>
+
+  <!-- 对话记录 -->
+  <view class="log-section">
+    <view class="log-header">
+      <text class="log-title">通联记录</text>
+      <text class="log-tip">点击条目可重播</text>
+    </view>
+    <scroll-view class="log-scroll" scroll-y enhanced show-scrollbar scroll-into-view="{{lastMessageId}}">
+      <view class="log-list" wx:if="{{messages.length > 0}}">
+        <view class="log-item {{item.role}}"
+              wx:for="{{messages}}"
+              wx:key="id"
+              id="msg-{{item.id}}"
+              data-id="{{item.id}}"
+              catchtap="onMessageTap">
+          <text class="log-role">{{item.role === 'local' ? '本机' : '机器人'}}</text>
+          <text class="log-text">{{item.text}}</text>
+          <text class="log-code">{{item.code}}</text>
+        </view>
+      </view>
+      <view class="log-empty" wx:else>
+        <text>点击 CQ 呼叫或接收呼叫开始练习</text>
+      </view>
+    </scroll-view>
+  </view>
+
+  <!-- 当前输入 -->
+  <view class="card input-card">
+    <text class="input-label">当前输入</text>
+    <view class="input-display">
+      <text class="input-text {{timingText ? '' : 'input-placeholder'}}">
+        {{timingText || '使用下方虚拟电键输入电码'}}
+      </text>
+    </view>
+    <view class="input-actions">
+      <button class="btn-clear"
+              catchtap="onDelete"
+              catchlongpress="onDeleteLongPress"
+              catchtouchend="onDeleteLongEnd"
+              catchtouchcancel="onDeleteLongEnd">删除</button>
+      <button class="btn-send" catchtap="onSend">发送</button>
+    </view>
+  </view>
+
+  <!-- 虚拟电键 -->
+  <view class="paddle-area">
+    <view class="paddle-flash-area">
+      <view class="flash-left {{flashDit ? 'active' : ''}}">
+        <text class="flash-symbol">·</text>
+      </view>
+      <view class="flash-right {{flashDah ? 'active' : ''}}">
+        <text class="flash-symbol">−</text>
+      </view>
+    </view>
+    <view class="paddle-hint-row">
+      <text class="paddle-hint">左桨: 点(dit) · 右桨: 划(dah)</text>
+      <view class="toggles">
+        <view class="toggle-item" catchtap="onVibrateToggle">
+          <text class="toggle-label">振动侧音</text>
+          <view class="toggle-switch {{vibrateEnabled ? 'on' : ''}}">
+            <view class="toggle-knob"></view>
+          </view>
+        </view>
+        <view class="toggle-item" catchtap="onAudioToggle">
+          <text class="toggle-label">音频侧音</text>
+          <view class="toggle-switch {{audioEnabled ? 'on' : ''}}">
+            <view class="toggle-knob"></view>
+          </view>
+        </view>
+      </view>
+    </view>
+    <view class="paddle-buttons">
+      <button class="paddle-left {{isLeftPressed ? 'pressed' : ''}}"
+              bindtouchstart="onLeftPress"
+              bindtouchend="onLeftRelease"
+              bindtouchcancel="onLeftRelease">
+        <view class="paddle-label">·</view>
+        <view class="paddle-sublabel">DIT</view>
+      </button>
+      <button class="paddle-right {{isRightPressed ? 'pressed' : ''}}"
+              bindtouchstart="onRightPress"
+              bindtouchend="onRightRelease"
+              bindtouchcancel="onRightRelease">
+        <view class="paddle-label">−</view>
+        <view class="paddle-sublabel">DAH</view>
+      </button>
+    </view>
+  </view>
+</view>

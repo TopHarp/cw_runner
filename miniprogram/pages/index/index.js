@@ -25,11 +25,19 @@ Page({
     audioEnabled: false,
     // 振动开关
     vibrateEnabled: false,
-    wordGapUnits: getWordGapUnits()    // ← 新增：单词间隔默认值
+    wordGapUnits: getWordGapUnits(),    // ← 新增：单词间隔默认值
+    // 模式菜单：-1 表示当前在主页面，没有菜单项高亮
+    modeMenuOpen: false,
+    modeMenuIndex: -1
   },
 
   paddleKeyer: null,
   audioActivated: false,
+
+  onShow() {
+    // 每次回到主页面时，菜单不选中任何模式
+    this.setData({ modeMenuIndex: -1, modeMenuOpen: false })
+  },
 
   async onLoad() {
     // 初始化 Paddle 自动键（等待音频文件加载）
@@ -134,6 +142,10 @@ Page({
     this._ensureAudioActivated()
   },
 
+  onPageTap() {
+    this.setData({ modeMenuOpen: false })
+  },
+
   onRightRelease() {
     if (!this.paddleKeyer) return
     this.setData({ isRightPressed: false })
@@ -154,10 +166,28 @@ Page({
     const units = parseInt(e.detail.value)
     this.setData({ wordGapUnits: units })
     setWordGapUnits(units)   // ← 同步修改 cw.js 中的全局值
+    if (this.paddleKeyer) {
+      this.paddleKeyer.updateWordGapUnits(units)
+    }
   },
 
   onHelp() {
     wx.navigateTo({ url: '/pages/help/help' })
+  },
+
+  onToggleModeMenu() {
+    this.setData({ modeMenuOpen: !this.data.modeMenuOpen })
+  },
+
+  onModeSelect(e) {
+    const index = parseInt(e.currentTarget.dataset.index)
+    this.setData({ modeMenuOpen: false })
+
+    if (index === 0) {
+      wx.navigateTo({ url: '/pages/copy/copy' })
+    } else if (index === 1) {
+      wx.navigateTo({ url: '/pages/robot/robot' })
+    }
   },
 
   onCopyPractice() {

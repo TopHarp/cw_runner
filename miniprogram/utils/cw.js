@@ -126,70 +126,79 @@ function stopTone() {
  * @param {string} code - 如 ".-/-.../.-."
  * @param {number} wpm - 发报速度
  */
-function playCode(code, wpm = DEFAULT_WPM) {
-  return new Promise((resolve) => {
-    if (!_audioReady) {
-      console.warn('音频未就绪，跳过播放')
-      resolve()
+async function playCode(code, wpm = DEFAULT_WPM) {
+  if (!_audioReady) {
+    console.warn('音频未就绪，跳过播放')
+    return
+  }
+
+  if (!code || code.length === 0) {
+    console.warn('播放电码为空，跳过播放')
+    return
+  }
+
+  const unitMs = Math.round(1200 / wpm)
+  let totalMs = 0
+
+  // 计算总时长（无论是否静音都需要）
+  for (let i = 0; i < code.length; i++) {
+    const char = code[i]
+    switch (char) {
+      case '.': totalMs += unitMs * 2; break
+      case '-': totalMs += unitMs * 4; break
+      case '/': totalMs += unitMs * 2; break
+      case '|': totalMs += unitMs * (_wordGapUnits); break
+      default: break
+    }
+  }
+
+  // 列表播放始终有声，不受侧音开关控制
+  // 如果音频上下文被挂起，先等待恢复，再开始调度
+  if (audioCtx && audioCtx.state === 'suspended') {
+    try {
+      await audioCtx.resume()
+    } catch (err) {
+      console.error('音频上下文恢复失败', err)
       return
     }
+  }
 
-    const unitMs = Math.round(1200 / wpm)
-    let totalMs = 0
+  const unitSec = unitMs / 1000
+  let t = audioCtx.currentTime
 
-    // 计算总时长（无论是否静音都需要）
-    for (let i = 0; i < code.length; i++) {
-      const char = code[i]
-      switch (char) {
-        case '.': totalMs += unitMs * 2; break
-        case '-': totalMs += unitMs * 4; break
-        case '/': totalMs += unitMs * 2; break
-        case '|': totalMs += unitMs * (_wordGapUnits); break
-        default: break
-      }
+  // 取消之前的调度，从当前时间重新开始
+  gainNode.gain.cancelScheduledValues(t)
+  gainNode.gain.setValueAtTime(0, t)
+
+  for (let i = 0; i < code.length; i++) {
+    const char = code[i]
+    switch (char) {
+      case '.':
+        // 点：发声 unitSec，静音 unitSec
+        gainNode.gain.setValueAtTime(1, t)
+        gainNode.gain.setValueAtTime(0, t + unitSec)
+        t += unitSec * 2
+        break
+      case '-':
+        // 划：发声 3*unitSec，静音 unitSec
+        gainNode.gain.setValueAtTime(1, t)
+        gainNode.gain.setValueAtTime(0, t + unitSec * 3)
+        t += unitSec * 4
+        break
+      case '/':
+        // 兼容旧数据：原字母间隔，额外静音 2*unitSec
+        t += unitSec * 2
+        break
+      case '|':
+        // 单词间隔：额外静音 (_wordGapUnits)*unitSec
+        t += unitSec * (_wordGapUnits)
+        break
+      default:
+        break
     }
+  }
 
-    // 列表播放始终有声，不受侧音开关控制
-    if (audioCtx && audioCtx.state === 'suspended') {
-      audioCtx.resume()
-    }
-
-    const unitSec = unitMs / 1000
-    let t = audioCtx.currentTime
-    const startTime = t
-
-    // 取消之前的调度，从当前时间重新开始
-    gainNode.gain.cancelScheduledValues(t)
-    gainNode.gain.setValueAtTime(0, t)
-
-    for (let i = 0; i < code.length; i++) {
-      const char = code[i]
-      switch (char) {
-        case '.':
-          // 点：发声 unitSec，静音 unitSec
-          gainNode.gain.setValueAtTime(1, t)
-          gainNode.gain.setValueAtTime(0, t + unitSec)
-          t += unitSec * 2
-          break
-        case '-':
-          // 划：发声 3*unitSec，静音 unitSec
-          gainNode.gain.setValueAtTime(1, t)
-          gainNode.gain.setValueAtTime(0, t + unitSec * 3)
-          t += unitSec * 4
-          break
-        case '/':
-          // 兼容旧数据：原字母间隔，额外静音 2*unitSec
-          t += unitSec * 2
-          break
-        case '|':
-          // 单词间隔：额外静音 (_wordGapUnits)*unitSec
-          t += unitSec * (_wordGapUnits)
-          break
-        default:
-          break
-      }
-    }
-
+  return new Promise((resolve) => {
     setTimeout(resolve, totalMs + 50)
   })
 }
@@ -205,6 +214,9 @@ class PaddleKeyer {
 
     this.unitMs = options.unitMs || UNIT_MS
     this.iambicMode = options.iambicMode || 'B'
+    this.insertLetterGap = options.insertLetterGap || false
+    this.insertWordGap = options.insertWordGap !== false
+    this.wordGapUnits = options.wordGapUnits || _wordGapUnits
 
     this.timingText = ''
     this.isLeftPressed = false
@@ -213,6 +225,7 @@ class PaddleKeyer {
     this.currentElement = null
 
     this.gapTimer = null
+    this.letterGapTimer = null
     this.lastReleaseTime = 0
 
     this._ready = false
@@ -229,6 +242,10 @@ class PaddleKeyer {
 
   async updateWpm(wpm) {
     this.unitMs = Math.round(1200 / wpm)
+  }
+
+  updateWordGapUnits(units) {
+    this.wordGapUnits = Math.max(2, Math.min(20, units))
   }
 
   isReady() {
@@ -334,16 +351,37 @@ class PaddleKeyer {
     this.lastReleaseTime = Date.now()
     this._cancelGapTimer()
 
-    // _wordGapUnits * unit 后加单词间隔 |
-    this.gapTimer = setTimeout(() => {
-      this._appendWordGap()
-    }, this.unitMs * _wordGapUnits)
+    // 字母间隔 / (3 unit)，仅在需要时启用
+    if (this.insertLetterGap && this.wordGapUnits > 3) {
+      this.letterGapTimer = setTimeout(() => {
+        this._appendLetterGap()
+      }, this.unitMs * 3)
+    }
+
+    // wordGapUnits * unit 后加单词间隔 |（可关闭）
+    if (this.insertWordGap) {
+      this.gapTimer = setTimeout(() => {
+        this._appendWordGap()
+      }, this.unitMs * this.wordGapUnits)
+    }
   }
 
   _cancelGapTimer() {
     if (this.gapTimer) {
       clearTimeout(this.gapTimer)
       this.gapTimer = null
+    }
+    if (this.letterGapTimer) {
+      clearTimeout(this.letterGapTimer)
+      this.letterGapTimer = null
+    }
+  }
+
+  _appendLetterGap() {
+    if (this.isLeftPressed || this.isRightPressed) return
+    if (this.timingText.length > 0 && !this.timingText.endsWith('/') && !this.timingText.endsWith('|')) {
+      this.timingText += '/'
+      this.onTimingUpdate(this.timingText)
     }
   }
 
@@ -366,7 +404,14 @@ const MORSE_MAP = {
   Y: '-.--', Z: '--..',
   '0': '-----', '1': '.----', '2': '..---', '3': '...--',
   '4': '....-', '5': '.....', '6': '-....', '7': '--...',
-  '8': '---..', '9': '----.'
+  '8': '---..', '9': '----.',
+  '?': '..--..'
+}
+
+// 摩尔斯时序 → 字符 的反向查找表
+const REVERSE_MORSE_MAP = {}
+for (const char in MORSE_MAP) {
+  REVERSE_MORSE_MAP[MORSE_MAP[char]] = char
 }
 
 /**
@@ -390,6 +435,24 @@ function textToCode(text) {
     })
     .filter(Boolean)
     .join('|')
+}
+
+/**
+ * 将程序内部时序字符串解析为普通文本
+ * 字母之间用 / 分隔，单词之间用 | 分隔
+ * 机器人模式下解析时不保留空格，便于在连续字符串中匹配关键词
+ * @param {string} code - 例如 ".-/-.../----./-.-./-../."
+ * @returns {string} - 例如 "AB9CDE" 或 "CQDEAB9CDE"
+ */
+function codeToText(code) {
+  if (!code) return ''
+
+  return code
+    .replace(/\|/g, '')
+    .split('/')
+    .map(element => REVERSE_MORSE_MAP[element] || '')
+    .filter(Boolean)
+    .join('')
 }
 
 /**
@@ -422,6 +485,7 @@ module.exports = {
   setWordGapUnits,      // ← 新增导出
   getWordGapUnits,      // ← 新增导出
   textToCode,
+  codeToText,
   generateRandomCallsign,
   PaddleKeyer
 }

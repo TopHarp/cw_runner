@@ -3,7 +3,8 @@
     "pages/index/index",
     "pages/play/play",
     "pages/help/help",
-    "pages/copy/copy"
+    "pages/copy/copy",
+    "pages/robot/robot"
   ],
   "window": {
     "backgroundTextStyle": "light",
