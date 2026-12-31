@@ -48,19 +48,27 @@
   <view class="log-section">
     <view class="log-header">
       <text class="log-title">通联记录</text>
-      <text class="log-tip">点击条目可重播</text>
+      <text class="log-tip">点击“显示解析”查看报文</text>
     </view>
     <scroll-view class="log-scroll" scroll-y enhanced show-scrollbar scroll-into-view="{{lastMessageId}}">
       <view class="log-list" wx:if="{{messages.length > 0}}">
         <view class="log-item {{item.role}}"
               wx:for="{{messages}}"
               wx:key="id"
-              id="msg-{{item.id}}"
-              data-id="{{item.id}}"
-              catchtap="onMessageTap">
-          <text class="log-role">{{item.role === 'local' ? '本机' : '机器人'}}</text>
-          <text class="log-text">{{item.text}}</text>
-          <text class="log-code">{{item.code}}</text>
+              id="msg-{{item.id}}">
+          <view class="log-summary">
+            <text class="log-role">{{item.role === 'local' ? '本机' : '机器人'}}</text>
+            <view class="btn-toggle-detail" data-id="{{item.id}}" catchtap="onToggleDetail">
+              <text class="btn-toggle-text">{{item.showDetail ? '隐藏解析' : '显示解析'}}</text>
+            </view>
+          </view>
+          <view class="log-detail" wx:if="{{item.showDetail}}">
+            <text class="log-text">{{item.text}}</text>
+            <text class="log-code">{{item.code}}</text>
+            <view class="btn-replay-log" data-id="{{item.id}}" catchtap="onMessageTap">
+              <text class="btn-replay-text">▶ 重播</text>
+            </view>
+          </view>
         </view>
       </view>
       <view class="log-empty" wx:else>

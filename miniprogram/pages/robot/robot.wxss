@@ -247,10 +247,37 @@
   border: 2rpx solid #e94560;
 }
 
+.log-summary {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 16rpx;
+}
+
 .log-role {
   font-size: 22rpx;
   color: #888;
-  margin-bottom: 6rpx;
+}
+
+.btn-toggle-detail {
+  padding: 6rpx 14rpx;
+  background-color: #0f3460;
+  border-radius: 8rpx;
+}
+
+.btn-toggle-detail:active {
+  opacity: 0.8;
+}
+
+.btn-toggle-text {
+  font-size: 22rpx;
+  color: #e94560;
+}
+
+.log-detail {
+  margin-top: 12rpx;
+  padding-top: 12rpx;
+  border-top: 1rpx solid #333;
 }
 
 .log-text {
@@ -266,6 +293,23 @@
   font-size: 22rpx;
   color: #888;
   word-break: break-all;
+  margin-bottom: 12rpx;
+}
+
+.btn-replay-log {
+  align-self: flex-start;
+  padding: 8rpx 20rpx;
+  background-color: #0f3460;
+  border-radius: 8rpx;
+}
+
+.btn-replay-log:active {
+  opacity: 0.8;
+}
+
+.btn-replay-text {
+  font-size: 24rpx;
+  color: #e94560;
 }
 
 /* 当前输入 */

@@ -484,7 +484,8 @@ Page({
       id,
       role,
       text,
-      code: code || textToCode(text)
+      code: code || textToCode(text),
+      showDetail: false
     }
     this.setData({
       messages: [...this.data.messages, message],
@@ -498,6 +499,17 @@ Page({
     if (message && message.code) {
       this._playCode(message.code)
     }
+  },
+
+  onToggleDetail(e) {
+    const id = e.currentTarget.dataset.id
+    const messages = this.data.messages.map(m => {
+      if (m.id === id) {
+        return { ...m, showDetail: !m.showDetail }
+      }
+      return m
+    })
+    this.setData({ messages })
   },
 
   // ==================== Paddle 事件 ====================
