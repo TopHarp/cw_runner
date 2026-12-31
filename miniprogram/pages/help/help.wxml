@@ -3,42 +3,10 @@
     <view class="help-content">
       <text class="help-title">CW Runner 使用帮助</text>
 
-      <view class="help-section">
-        <text class="section-title">一、模拟电键</text>
-        <text class="section-text">• 左桨（· DIT）：按下发出"点"（.）</text>
-        <text class="section-text">• 右桨（− DAH）：按下发出"划"（-）</text>
-        <text class="section-text">• 左右同时按下：自动键 Iambic B 模式，交替发点和划</text>
-        <text class="section-text">• 按住不放：自动连续发送</text>
-        <text class="section-text">• 速度调节：拖动滑块调整 WPM（每分钟字数）</text>
-      </view>
-
-      <view class="help-section">
-        <text class="section-title">二、时序记录</text>
-        <text class="section-text">• 时序区实时显示你发送的摩尔斯电码</text>
-        <text class="section-text">• 单词之间会自动插入 "|" 分隔</text>
-        <text class="section-text">• 点击"删除"可删除最后一个字符，长按可快速清空</text>
-        <text class="section-text">• 点击"保存"将当前报文上传到云端（所有用户可见/48小时删除）</text>
-      </view>
-
-      <view class="help-section">
-        <text class="section-title">三、模拟回放</text>
-        <text class="section-text">• 在"模拟报文"列表中点击 ▶ 按钮播放报文</text>
-        <text class="section-text">• 根据听到的声音在纸上抄收练习</text>
-      </view>
-
-      <view class="help-section">
-        <text class="section-title">四、侧音及振动</text>
-        <text class="section-text">• 音频延迟大，强烈推荐振动侧音模式</text>
-        <text class="section-text">• 默认关闭音频侧音，仅保留视觉反馈</text>
-        <text class="section-text">• “振动”开关可控制是否有按键振动</text>
-        <text class="section-text">• 默认关闭振动，仅保留视觉反馈</text>
-        <text class="section-text">• 手机需要设置中开启“触摸时振动”功能</text>
-      </view>
-
       <!-- 留言板 -->
       <view class="guestbook-section">
         <view class="guestbook-header">
-          <text class="section-title">五、留言板</text>
+          <text class="section-title">留言板</text>
           <text class="guestbook-tip">留言 200 小时后自动删除</text>
         </view>
 
@@ -69,6 +37,292 @@
           </block>
           <view class="comment-empty" wx:else>
             <text>暂无留言，来抢沙发吧~</text>
+          </view>
+        </view>
+      </view>
+
+      <!-- 帮助信息 -->
+      <view class="help-section">
+        <text class="section-title">一、模拟电键</text>
+        <text class="section-text">• 左桨（· DIT）：按下发出“点”（.）</text>
+        <text class="section-text">• 右桨（− DAH）：按下发出“划”（-）</text>
+        <text class="section-text">• 左右同时按下：自动键 Iambic B 模式，交替发点和划</text>
+        <text class="section-text">• 按住不放：自动连续发送</text>
+        <text class="section-text">• 速度调节：拖动滑块调整 WPM（每分钟字数）</text>
+        <text class="section-text">• 报文间隔：拖动滑块调整单词之间的间隔 unit 数</text>
+      </view>
+
+      <view class="help-section">
+        <text class="section-title">二、时序记录</text>
+        <text class="section-text">• 时序区实时显示你发送的摩尔斯电码</text>
+        <text class="section-text">• 单词之间会自动插入 "|" 分隔</text>
+        <text class="section-text">• 点击“删除”可删除最后一个字符，长按可快速清空</text>
+        <text class="section-text">• 点击“保存”将当前报文上传到云端（所有用户可见 / 48 小时删除）</text>
+      </view>
+
+      <view class="help-section">
+        <text class="section-title">三、模拟回放</text>
+        <text class="section-text">• 在“模拟报文”列表中点击 ▶ 按钮播放报文</text>
+        <text class="section-text">• 根据听到的声音在纸上抄收练习</text>
+      </view>
+
+      <view class="help-section">
+        <text class="section-title">四、抄收练习</text>
+        <text class="section-text">• 随机生成业余无线电呼号或常用通联语句</text>
+        <text class="section-text">• 点击“生成随机呼号”后开始播放 CW 音频</text>
+        <text class="section-text">• 可点击“回放”重新收听，也可点击“显示答案”核对</text>
+        <text class="section-text">• 适合练习听抄呼号和常用语句</text>
+      </view>
+
+      <view class="help-section">
+        <text class="section-title">五、机器人模式</text>
+        <text class="section-text">• 模拟与机器人进行 CW 通联</text>
+        <text class="section-text">• 点击“CQ 呼叫”发起呼叫，或点击“接收呼叫”应答机器人</text>
+        <text class="section-text">• 使用下方虚拟电键输入电码并“发送”，机器人会自动回复</text>
+        <text class="section-text">• 通联记录会显示在对话列表中，点击可重播</text>
+      </view>
+
+      <view class="help-section">
+        <text class="section-title">六、闯关模式</text>
+        <text class="section-text">• 共 10 关，第 N 关每次播放 N 个字符</text>
+        <text class="section-text">• 第 1 关播放 2 遍，第 2~10 关播放 1 遍</text>
+        <text class="section-text">• 使用标准键盘布局输入答案，点击底部“回答”提交</text>
+        <text class="section-text">• 答对加分，每关达到 50 分即通关；答错自动重播当前题目</text>
+        <text class="section-text">• 全部关卡默认开放，可随时通过下拉菜单切换</text>
+      </view>
+
+      <view class="help-section">
+        <text class="section-title">七、侧音及振动</text>
+        <text class="section-text">• 音频延迟大，强烈推荐振动侧音模式</text>
+        <text class="section-text">• 默认关闭音频侧音，仅保留视觉反馈</text>
+        <text class="section-text">• “振动”开关可控制是否有按键振动</text>
+        <text class="section-text">• 默认关闭振动，仅保留视觉反馈</text>
+        <text class="section-text">• 手机需要设置中开启“触摸时振动”功能</text>
+      </view>
+
+      <!-- 摩尔斯电码对照表 -->
+      <view class="help-section">
+        <text class="section-title">摩尔斯电码对照表</text>
+        <view class="code-table">
+          <view class="code-row header">
+            <text class="code-cell char">字符</text>
+            <text class="code-cell code">电码</text>
+            <text class="code-cell char">字符</text>
+            <text class="code-cell code">电码</text>
+            <text class="code-cell char">字符</text>
+            <text class="code-cell code">电码</text>
+          </view>
+          <view class="code-row">
+            <text class="code-cell char">A</text><text class="code-cell code">.-</text>
+            <text class="code-cell char">B</text><text class="code-cell code">-...</text>
+            <text class="code-cell char">C</text><text class="code-cell code">-.-.</text>
+          </view>
+          <view class="code-row">
+            <text class="code-cell char">D</text><text class="code-cell code">-..</text>
+            <text class="code-cell char">E</text><text class="code-cell code">.</text>
+            <text class="code-cell char">F</text><text class="code-cell code">..-.</text>
+          </view>
+          <view class="code-row">
+            <text class="code-cell char">G</text><text class="code-cell code">--.</text>
+            <text class="code-cell char">H</text><text class="code-cell code">....</text>
+            <text class="code-cell char">I</text><text class="code-cell code">..</text>
+          </view>
+          <view class="code-row">
+            <text class="code-cell char">J</text><text class="code-cell code">.---</text>
+            <text class="code-cell char">K</text><text class="code-cell code">-.-</text>
+            <text class="code-cell char">L</text><text class="code-cell code">.-..</text>
+          </view>
+          <view class="code-row">
+            <text class="code-cell char">M</text><text class="code-cell code">--</text>
+            <text class="code-cell char">N</text><text class="code-cell code">-.</text>
+            <text class="code-cell char">O</text><text class="code-cell code">---</text>
+          </view>
+          <view class="code-row">
+            <text class="code-cell char">P</text><text class="code-cell code">.--.</text>
+            <text class="code-cell char">Q</text><text class="code-cell code">--.-</text>
+            <text class="code-cell char">R</text><text class="code-cell code">.-.</text>
+          </view>
+          <view class="code-row">
+            <text class="code-cell char">S</text><text class="code-cell code">...</text>
+            <text class="code-cell char">T</text><text class="code-cell code">-</text>
+            <text class="code-cell char">U</text><text class="code-cell code">..-</text>
+          </view>
+          <view class="code-row">
+            <text class="code-cell char">V</text><text class="code-cell code">...-</text>
+            <text class="code-cell char">W</text><text class="code-cell code">.--</text>
+            <text class="code-cell char">X</text><text class="code-cell code">-..-</text>
+          </view>
+          <view class="code-row">
+            <text class="code-cell char">Y</text><text class="code-cell code">-.--</text>
+            <text class="code-cell char">Z</text><text class="code-cell code">--..</text>
+            <text class="code-cell char">0</text><text class="code-cell code">-----</text>
+          </view>
+          <view class="code-row">
+            <text class="code-cell char">1</text><text class="code-cell code">.----</text>
+            <text class="code-cell char">2</text><text class="code-cell code">..---</text>
+            <text class="code-cell char">3</text><text class="code-cell code">...--</text>
+          </view>
+          <view class="code-row">
+            <text class="code-cell char">4</text><text class="code-cell code">....-</text>
+            <text class="code-cell char">5</text><text class="code-cell code">.....</text>
+            <text class="code-cell char">6</text><text class="code-cell code">-....</text>
+          </view>
+          <view class="code-row">
+            <text class="code-cell char">7</text><text class="code-cell code">--...</text>
+            <text class="code-cell char">8</text><text class="code-cell code">---..</text>
+            <text class="code-cell char">9</text><text class="code-cell code">----.</text>
+          </view>
+        </view>
+      </view>
+
+      <!-- Q 简语及常用缩略语 -->
+      <view class="help-section">
+        <text class="section-title">Q 简语及常用缩略语</text>
+        <view class="qcode-table">
+          <view class="qcode-row header">
+            <text class="qcode-cell code">简语</text>
+            <text class="qcode-cell meaning">含义</text>
+          </view>
+          <view class="qcode-row">
+            <text class="qcode-cell code">QTH</text>
+            <text class="qcode-cell meaning">位置（What is your location? / My location is...）</text>
+          </view>
+          <view class="qcode-row">
+            <text class="qcode-cell code">QTH?</text>
+            <text class="qcode-cell meaning">你的位置在哪里？</text>
+          </view>
+          <view class="qcode-row">
+            <text class="qcode-cell code">QSL</text>
+            <text class="qcode-cell meaning">确认收妥 / 已确认</text>
+          </view>
+          <view class="qcode-row">
+            <text class="qcode-cell code">QSL PSE</text>
+            <text class="qcode-cell meaning">请确认（Please confirm）</text>
+          </view>
+          <view class="qcode-row">
+            <text class="qcode-cell code">QRZ</text>
+            <text class="qcode-cell meaning">谁在呼叫我？（Who is calling me?）</text>
+          </view>
+          <view class="qcode-row">
+            <text class="qcode-cell code">QSO</text>
+            <text class="qcode-cell meaning">无线电通联 / 通信</text>
+          </view>
+          <view class="qcode-row">
+            <text class="qcode-cell code">QSY</text>
+            <text class="qcode-cell meaning">改频（Change frequency）</text>
+          </view>
+          <view class="qcode-row">
+            <text class="qcode-cell code">QRP</text>
+            <text class="qcode-cell meaning">小功率通信</text>
+          </view>
+          <view class="qcode-row">
+            <text class="qcode-cell code">CQ</text>
+            <text class="qcode-cell meaning">广泛呼叫（Calling any station）</text>
+          </view>
+          <view class="qcode-row">
+            <text class="qcode-cell code">73</text>
+            <text class="qcode-cell meaning">Best regards（最好的祝愿）</text>
+          </view>
+          <view class="qcode-row">
+            <text class="qcode-cell code">88</text>
+            <text class="qcode-cell meaning">Love and kisses（友爱问候）</text>
+          </view>
+          <view class="qcode-row">
+            <text class="qcode-cell code">99</text>
+            <text class="qcode-cell meaning">Going home（下线 / 结束）</text>
+          </view>
+          <view class="qcode-row">
+            <text class="qcode-cell code">AR</text>
+            <text class="qcode-cell meaning">报文结束（End of message）</text>
+          </view>
+          <view class="qcode-row">
+            <text class="qcode-cell code">K</text>
+            <text class="qcode-cell meaning">请回答（Go ahead / Over）</text>
+          </view>
+          <view class="qcode-row">
+            <text class="qcode-cell code">BK</text>
+            <text class="qcode-cell meaning">插入 / 打断（Break）</text>
+          </view>
+          <view class="qcode-row">
+            <text class="qcode-cell code">PSE</text>
+            <text class="qcode-cell meaning">请（Please）</text>
+          </view>
+          <view class="qcode-row">
+            <text class="qcode-cell code">OM</text>
+            <text class="qcode-cell meaning">老火腿（Old man）</text>
+          </view>
+        </view>
+      </view>
+
+      <!-- 数字短码（Cut Numbers）对照表 -->
+      <view class="help-section">
+        <text class="section-title">数字短码对照表（Cut Numbers）</text>
+        <view class="cutnumber-table">
+          <view class="cutnumber-row header">
+            <text class="cutnumber-cell">数字</text>
+            <text class="cutnumber-cell">长码</text>
+            <text class="cutnumber-cell">短码</text>
+            <text class="cutnumber-cell">对应字母</text>
+          </view>
+          <view class="cutnumber-row">
+            <text class="cutnumber-cell">0</text>
+            <text class="cutnumber-cell code">-----</text>
+            <text class="cutnumber-cell code">-</text>
+            <text class="cutnumber-cell">T</text>
+          </view>
+          <view class="cutnumber-row">
+            <text class="cutnumber-cell">1</text>
+            <text class="cutnumber-cell code">.----</text>
+            <text class="cutnumber-cell code">.-</text>
+            <text class="cutnumber-cell">A</text>
+          </view>
+          <view class="cutnumber-row">
+            <text class="cutnumber-cell">2</text>
+            <text class="cutnumber-cell code">..---</text>
+            <text class="cutnumber-cell code">..-</text>
+            <text class="cutnumber-cell">U</text>
+          </view>
+          <view class="cutnumber-row">
+            <text class="cutnumber-cell">3</text>
+            <text class="cutnumber-cell code">...--</text>
+            <text class="cutnumber-cell code">...-</text>
+            <text class="cutnumber-cell">V</text>
+          </view>
+          <view class="cutnumber-row">
+            <text class="cutnumber-cell">4</text>
+            <text class="cutnumber-cell code">....-</text>
+            <text class="cutnumber-cell code">....-</text>
+            <text class="cutnumber-cell">不变</text>
+          </view>
+          <view class="cutnumber-row">
+            <text class="cutnumber-cell">5</text>
+            <text class="cutnumber-cell code">.....</text>
+            <text class="cutnumber-cell code">.</text>
+            <text class="cutnumber-cell">E</text>
+          </view>
+          <view class="cutnumber-row">
+            <text class="cutnumber-cell">6</text>
+            <text class="cutnumber-cell code">-....</text>
+            <text class="cutnumber-cell code">-....</text>
+            <text class="cutnumber-cell">不变</text>
+          </view>
+          <view class="cutnumber-row">
+            <text class="cutnumber-cell">7</text>
+            <text class="cutnumber-cell code">--...</text>
+            <text class="cutnumber-cell code">-...</text>
+            <text class="cutnumber-cell">B</text>
+          </view>
+          <view class="cutnumber-row">
+            <text class="cutnumber-cell">8</text>
+            <text class="cutnumber-cell code">---..</text>
+            <text class="cutnumber-cell code">-..</text>
+            <text class="cutnumber-cell">D</text>
+          </view>
+          <view class="cutnumber-row">
+            <text class="cutnumber-cell">9</text>
+            <text class="cutnumber-cell code">----.</text>
+            <text class="cutnumber-cell code">-.</text>
+            <text class="cutnumber-cell">N</text>
           </view>
         </view>
       </view>

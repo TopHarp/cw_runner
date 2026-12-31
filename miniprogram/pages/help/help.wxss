@@ -254,6 +254,168 @@
   color: #888;
 }
 
+/* ==================== 电码对照表 ==================== */
+
+.code-table {
+  background-color: #0f3460;
+  border-radius: 16rpx;
+  padding: 20rpx;
+  overflow: hidden;
+}
+
+.code-row {
+  display: flex;
+  align-items: center;
+  padding: 12rpx 0;
+  border-bottom: 1rpx solid #16213e;
+}
+
+.code-row.header {
+  border-bottom: 2rpx solid #e94560;
+  margin-bottom: 8rpx;
+}
+
+.code-row:last-child {
+  border-bottom: none;
+}
+
+.code-cell {
+  flex: 1;
+  text-align: center;
+  font-size: 26rpx;
+  color: #eee;
+}
+
+.code-cell.char {
+  color: #00d9ff;
+  font-weight: 600;
+}
+
+.code-cell.code {
+  font-family: 'Courier New', monospace;
+  color: #fff;
+}
+
+.shortcode-table {
+  background-color: #0f3460;
+  border-radius: 16rpx;
+  padding: 20rpx;
+  overflow: hidden;
+}
+
+.shortcode-row {
+  display: flex;
+  align-items: center;
+  padding: 16rpx 0;
+  border-bottom: 1rpx solid #16213e;
+}
+
+.shortcode-row.header {
+  border-bottom: 2rpx solid #e94560;
+  margin-bottom: 8rpx;
+}
+
+.shortcode-row:last-child {
+  border-bottom: none;
+}
+
+.shortcode-cell {
+  font-size: 26rpx;
+  color: #eee;
+}
+
+.shortcode-cell.code {
+  width: 120rpx;
+  flex-shrink: 0;
+  text-align: center;
+  color: #00d9ff;
+  font-weight: 600;
+}
+
+.shortcode-cell.meaning {
+  flex: 1;
+}
+
+/* ==================== 数字短码表 ==================== */
+
+.cutnumber-table {
+  background-color: #0f3460;
+  border-radius: 16rpx;
+  padding: 20rpx;
+  overflow: hidden;
+}
+
+.cutnumber-row {
+  display: flex;
+  align-items: center;
+  padding: 16rpx 0;
+  border-bottom: 1rpx solid #16213e;
+}
+
+.cutnumber-row.header {
+  border-bottom: 2rpx solid #e94560;
+  margin-bottom: 8rpx;
+}
+
+.cutnumber-row:last-child {
+  border-bottom: none;
+}
+
+.cutnumber-cell {
+  flex: 1;
+  text-align: center;
+  font-size: 26rpx;
+  color: #eee;
+}
+
+.cutnumber-cell.code {
+  font-family: 'Courier New', monospace;
+  color: #fff;
+}
+
+/* ==================== Q 简语表 ==================== */
+
+.qcode-table {
+  background-color: #0f3460;
+  border-radius: 16rpx;
+  padding: 20rpx;
+  overflow: hidden;
+}
+
+.qcode-row {
+  display: flex;
+  align-items: center;
+  padding: 16rpx 0;
+  border-bottom: 1rpx solid #16213e;
+}
+
+.qcode-row.header {
+  border-bottom: 2rpx solid #e94560;
+  margin-bottom: 8rpx;
+}
+
+.qcode-row:last-child {
+  border-bottom: none;
+}
+
+.qcode-cell {
+  font-size: 26rpx;
+  color: #eee;
+}
+
+.qcode-cell.code {
+  width: 160rpx;
+  flex-shrink: 0;
+  text-align: center;
+  color: #00d9ff;
+  font-weight: 600;
+  font-family: 'Courier New', monospace;
+}
+
+.qcode-cell.meaning {
+  flex: 1;
+}
+
 /* ==================== 底部 ==================== */
 
 .help-footer {
