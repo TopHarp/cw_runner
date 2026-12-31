@@ -24,9 +24,71 @@
   margin-bottom: 8rpx;
 }
 
+/* 模式菜单 */
+.mode-menu-wrapper {
+  position: relative;
+}
+
+.btn-help {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6rpx;
+}
+
+.menu-arrow {
+  display: inline-block;
+  font-size: 20rpx;
+  transition: transform 0.2s;
+}
+
+.menu-arrow.open {
+  transform: rotate(180deg);
+}
+
+.mode-menu {
+  position: absolute;
+  top: calc(100% + 8rpx);
+  right: 0;
+  min-width: 200rpx;
+  background-color: #1a1a2e;
+  border: 2rpx solid #333;
+  border-radius: 12rpx;
+  box-shadow: 0 4rpx 20rpx rgba(0, 0, 0, 0.5);
+  opacity: 0;
+  transform: translateY(-10rpx);
+  pointer-events: none;
+  transition: all 0.2s;
+  z-index: 100;
+}
+
+.mode-menu.show {
+  opacity: 1;
+  transform: translateY(0);
+  pointer-events: auto;
+}
+
+.mode-menu-item {
+  padding: 18rpx 24rpx;
+  border-bottom: 2rpx solid #333;
+}
+
+.mode-menu-item:last-child {
+  border-bottom: none;
+}
+
+.mode-menu-item.active {
+  background-color: #0f3460;
+}
+
+.mode-menu-text {
+  font-size: 26rpx;
+  color: #e0e0e0;
+}
+
 .btn-help {
   font-size: 22rpx;
-  padding: 6rpx 20rpx;
+  padding: 10rpx 20rpx;
   background-color: transparent;
   color: #a0a0a0;
   border: 1rpx solid #555;

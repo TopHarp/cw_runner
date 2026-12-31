@@ -1,8 +1,21 @@
-<view class="container" bindtouchstart="onFirstTouch">
+<view class="container" bindtouchstart="onFirstTouch" catchtap="onPageTap">
   <!-- 上半区：实时时序显示 -->
   <view class="display-area">
     <view class="help-bar">
-      <button class="btn-help" bindtap="onCopyPractice">抄收练习</button>
+      <view class="mode-menu-wrapper">
+        <button class="btn-help" catchtap="onToggleModeMenu">
+          <text>模式</text>
+          <text class="menu-arrow {{modeMenuOpen ? 'open' : ''}}">▼</text>
+        </button>
+        <view class="mode-menu {{modeMenuOpen ? 'show' : ''}}">
+          <view class="mode-menu-item {{modeMenuIndex === 0 ? 'active' : ''}}" data-index="0" catchtap="onModeSelect">
+            <text class="mode-menu-text">抄收练习</text>
+          </view>
+          <view class="mode-menu-item {{modeMenuIndex === 1 ? 'active' : ''}}" data-index="1" catchtap="onModeSelect">
+            <text class="mode-menu-text">机器人模式</text>
+          </view>
+        </view>
+      </view>
       <button class="btn-help" bindtap="onHelp">帮助/留言</button>
     </view>
     <view class="display-header">
