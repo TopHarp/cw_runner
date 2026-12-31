@@ -76,14 +76,14 @@
 /* ==================== 速度控制 ==================== */
 
 .speed-card {
-  padding-bottom: 16rpx;
+  padding: 8rpx 24rpx;
 }
 
 .speed-row {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 16rpx;
+  margin-bottom: 8rpx;
 }
 
 .speed-label {

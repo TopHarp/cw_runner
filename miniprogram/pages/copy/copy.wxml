@@ -14,7 +14,6 @@
             min="5"
             max="40"
             value="{{wpm}}"
-            show-value
             activeColor="#e94560"
             backgroundColor="#0f3460"
             block-color="#e94560"
