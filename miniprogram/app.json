@@ -4,7 +4,8 @@
     "pages/play/play",
     "pages/help/help",
     "pages/copy/copy",
-    "pages/robot/robot"
+    "pages/robot/robot",
+    "pages/challenge/challenge"
   ],
   "window": {
     "backgroundTextStyle": "light",

@@ -1,0 +1,135 @@
+<view class="container">
+  <!-- 头部 -->
+  <view class="header">
+    <text class="title">闯关模式</text>
+    <text class="subtitle">听码 → 输入答案 → 通关挑战</text>
+  </view>
+
+  <!-- 关卡选择 -->
+  <view class="card level-card">
+    <text class="card-label">选择关卡</text>
+    <picker mode="selector" range="{{levelOptions}}" value="{{level - 1}}" bindchange="onLevelChange">
+      <view class="level-picker">
+        <text class="level-picker-text">{{levelOptions[level - 1]}}</text>
+        <text class="level-picker-arrow">▼</text>
+      </view>
+    </picker>
+  </view>
+
+  <!-- 速度控制 -->
+  <view class="card speed-card">
+    <view class="speed-row">
+      <text class="speed-label">播放速度</text>
+      <text class="speed-value">{{wpm}} WPM</text>
+    </view>
+    <slider class="speed-slider"
+            min="5"
+            max="40"
+            value="{{wpm}}"
+            activeColor="#e94560"
+            backgroundColor="#0f3460"
+            block-color="#e94560"
+            bindchange="onWpmChange"/>
+  </view>
+
+  <!-- 状态区 -->
+  <view class="card status-card">
+    <view class="status-row">
+      <view class="status-item">
+        <text class="status-label">当前关卡</text>
+        <text class="status-value">第 {{level}} 关</text>
+      </view>
+      <view class="status-item">
+        <text class="status-label">得分</text>
+        <text class="status-value">{{score}} / {{targetScore}}</text>
+      </view>
+      <view class="status-item">
+        <text class="status-label">最高分</text>
+        <text class="status-value">{{highScores[level] || 0}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 播放 / 回放 -->
+  <view class="card play-card">
+    <view class="play-row">
+      <view class="play-info">
+        <text class="play-status {{isPlaying ? 'playing' : ''}}">{{isPlaying ? '正在播放...' : (currentQuestion ? '播放完毕' : '点击开始')}}</text>
+      </view>
+      <view class="play-actions">
+        <button class="btn-replay" bindtap="onReplay" disabled="{{!currentQuestion || isPlaying}}">
+          {{isPlaying ? '播放中' : '回放'}}
+        </button>
+      </view>
+    </view>
+  </view>
+
+  <!-- 答案显示 -->
+  <view class="card answer-card">
+    <text class="card-label">答案</text>
+    <view class="answer-display">
+      <text class="answer-display-text {{answer ? '' : 'placeholder'}}">{{answer || '点击键盘输入答案'}}</text>
+    </view>
+  </view>
+
+  <!-- 提示信息 -->
+  <view class="message-area" wx:if="{{message}}">
+    <text class="message-text {{messageType}}">{{message}}</text>
+  </view>
+
+  <!-- 自定义键盘 -->
+  <view class="keyboard">
+    <view class="keyboard-row">
+      <view class="key" data-char="1" bindtap="onKeyInput"><text class="key-text">1</text></view>
+      <view class="key" data-char="2" bindtap="onKeyInput"><text class="key-text">2</text></view>
+      <view class="key" data-char="3" bindtap="onKeyInput"><text class="key-text">3</text></view>
+      <view class="key" data-char="4" bindtap="onKeyInput"><text class="key-text">4</text></view>
+      <view class="key" data-char="5" bindtap="onKeyInput"><text class="key-text">5</text></view>
+      <view class="key" data-char="6" bindtap="onKeyInput"><text class="key-text">6</text></view>
+      <view class="key" data-char="7" bindtap="onKeyInput"><text class="key-text">7</text></view>
+      <view class="key" data-char="8" bindtap="onKeyInput"><text class="key-text">8</text></view>
+      <view class="key" data-char="9" bindtap="onKeyInput"><text class="key-text">9</text></view>
+      <view class="key" data-char="0" bindtap="onKeyInput"><text class="key-text">0</text></view>
+    </view>
+    <view class="keyboard-row">
+      <view class="key" data-char="Q" bindtap="onKeyInput"><text class="key-text">Q</text></view>
+      <view class="key" data-char="W" bindtap="onKeyInput"><text class="key-text">W</text></view>
+      <view class="key" data-char="E" bindtap="onKeyInput"><text class="key-text">E</text></view>
+      <view class="key" data-char="R" bindtap="onKeyInput"><text class="key-text">R</text></view>
+      <view class="key" data-char="T" bindtap="onKeyInput"><text class="key-text">T</text></view>
+      <view class="key" data-char="Y" bindtap="onKeyInput"><text class="key-text">Y</text></view>
+      <view class="key" data-char="U" bindtap="onKeyInput"><text class="key-text">U</text></view>
+      <view class="key" data-char="I" bindtap="onKeyInput"><text class="key-text">I</text></view>
+      <view class="key" data-char="O" bindtap="onKeyInput"><text class="key-text">O</text></view>
+      <view class="key" data-char="P" bindtap="onKeyInput"><text class="key-text">P</text></view>
+    </view>
+    <view class="keyboard-row">
+      <view class="key" data-char="A" bindtap="onKeyInput"><text class="key-text">A</text></view>
+      <view class="key" data-char="S" bindtap="onKeyInput"><text class="key-text">S</text></view>
+      <view class="key" data-char="D" bindtap="onKeyInput"><text class="key-text">D</text></view>
+      <view class="key" data-char="F" bindtap="onKeyInput"><text class="key-text">F</text></view>
+      <view class="key" data-char="G" bindtap="onKeyInput"><text class="key-text">G</text></view>
+      <view class="key" data-char="H" bindtap="onKeyInput"><text class="key-text">H</text></view>
+      <view class="key" data-char="J" bindtap="onKeyInput"><text class="key-text">J</text></view>
+      <view class="key" data-char="K" bindtap="onKeyInput"><text class="key-text">K</text></view>
+      <view class="key" data-char="L" bindtap="onKeyInput"><text class="key-text">L</text></view>
+    </view>
+    <view class="keyboard-row">
+      <view class="key" data-char="Z" bindtap="onKeyInput"><text class="key-text">Z</text></view>
+      <view class="key" data-char="X" bindtap="onKeyInput"><text class="key-text">X</text></view>
+      <view class="key" data-char="C" bindtap="onKeyInput"><text class="key-text">C</text></view>
+      <view class="key" data-char="V" bindtap="onKeyInput"><text class="key-text">V</text></view>
+      <view class="key" data-char="B" bindtap="onKeyInput"><text class="key-text">B</text></view>
+      <view class="key" data-char="N" bindtap="onKeyInput"><text class="key-text">N</text></view>
+      <view class="key" data-char="M" bindtap="onKeyInput"><text class="key-text">M</text></view>
+      <view class="key key-delete key-delete-wide" bindtap="onDelete"><text class="key-text">⌫</text></view>
+    </view>
+  </view>
+
+  <!-- 底部回答/开始按钮 -->
+  <view class="footer">
+    <button class="btn-start" bindtap="onAnswer" disabled="{{isPlaying}}">
+      {{currentQuestion ? '回答' : '开始'}}
+    </button>
+  </view>
+</view>

@@ -14,6 +14,9 @@
           <view class="mode-menu-item {{modeMenuIndex === 1 ? 'active' : ''}}" data-index="1" catchtap="onModeSelect">
             <text class="mode-menu-text">机器人模式</text>
           </view>
+          <view class="mode-menu-item {{modeMenuIndex === 2 ? 'active' : ''}}" data-index="2" catchtap="onModeSelect">
+            <text class="mode-menu-text">闯关模式</text>
+          </view>
         </view>
       </view>
       <button class="btn-help" bindtap="onHelp">帮助/留言</button>

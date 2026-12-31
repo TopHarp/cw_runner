@@ -187,6 +187,8 @@ Page({
       wx.navigateTo({ url: '/pages/copy/copy' })
     } else if (index === 1) {
       wx.navigateTo({ url: '/pages/robot/robot' })
+    } else if (index === 2) {
+      wx.navigateTo({ url: '/pages/challenge/challenge' })
     }
   },
 

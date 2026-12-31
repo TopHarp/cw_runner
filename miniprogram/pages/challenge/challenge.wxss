@@ -1,0 +1,333 @@
+.container {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  background-color: #16213e;
+  padding: 24rpx;
+  box-sizing: border-box;
+}
+
+/* ==================== 头部 ==================== */
+
+.header {
+  margin-bottom: 24rpx;
+}
+
+.title {
+  display: block;
+  font-size: 40rpx;
+  font-weight: 700;
+  color: #e94560;
+  margin-bottom: 8rpx;
+}
+
+.subtitle {
+  display: block;
+  font-size: 24rpx;
+  color: #a0a0a0;
+}
+
+/* ==================== 通用卡片 ==================== */
+
+.card {
+  background-color: #0f3460;
+  border-radius: 16rpx;
+  padding: 24rpx;
+  margin-bottom: 24rpx;
+}
+
+.card-label {
+  display: block;
+  font-size: 28rpx;
+  color: #fff;
+  font-weight: 600;
+  margin-bottom: 16rpx;
+}
+
+/* ==================== 关卡选择 ==================== */
+
+.level-card {
+  padding-bottom: 16rpx;
+}
+
+.level-picker {
+  height: 88rpx;
+  box-sizing: border-box;
+  background-color: #16213e;
+  border: 2rpx solid #333;
+  border-radius: 12rpx;
+  padding: 0 24rpx;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.level-picker-text {
+  font-size: 32rpx;
+  color: #fff;
+  font-weight: 600;
+}
+
+.level-picker-arrow {
+  font-size: 24rpx;
+  color: #a0a0a0;
+}
+
+/* ==================== 速度控制 ==================== */
+
+.speed-card {
+  padding-bottom: 16rpx;
+}
+
+.speed-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16rpx;
+}
+
+.speed-label {
+  font-size: 28rpx;
+  color: #fff;
+  font-weight: 600;
+}
+
+.speed-value {
+  font-size: 28rpx;
+  color: #e94560;
+  font-weight: 600;
+}
+
+.speed-slider {
+  width: 100%;
+}
+
+/* ==================== 状态区 ==================== */
+
+.status-card {
+  padding: 24rpx 16rpx;
+}
+
+.status-row {
+  display: flex;
+  justify-content: space-around;
+  align-items: center;
+}
+
+.status-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8rpx;
+}
+
+.status-label {
+  font-size: 24rpx;
+  color: #a0a0a0;
+}
+
+.status-value {
+  font-size: 32rpx;
+  color: #fff;
+  font-weight: 600;
+}
+
+/* ==================== 播放区 ==================== */
+
+.play-card {
+  padding-bottom: 16rpx;
+}
+
+.play-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.play-info {
+  flex: 1;
+}
+
+.play-status {
+  font-size: 28rpx;
+  color: #a0a0a0;
+}
+
+.play-status.playing {
+  color: #00d9ff;
+}
+
+.btn-replay {
+  font-size: 28rpx;
+  padding: 16rpx 32rpx;
+  background-color: #16213e;
+  color: #e94560;
+  border: 2rpx solid #e94560;
+  border-radius: 12rpx;
+  line-height: 1;
+}
+
+.btn-replay::after {
+  border: none;
+}
+
+.btn-replay:active {
+  opacity: 0.8;
+}
+
+.btn-replay[disabled] {
+  opacity: 0.4;
+  color: #888;
+  border-color: #555;
+}
+
+/* ==================== 答案显示 ==================== */
+
+.answer-card {
+  padding-bottom: 24rpx;
+}
+
+.answer-display {
+  width: 100%;
+  min-height: 88rpx;
+  box-sizing: border-box;
+  background-color: #16213e;
+  border: 2rpx solid #333;
+  border-radius: 12rpx;
+  padding: 24rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.answer-display-text {
+  font-size: 36rpx;
+  color: #fff;
+  letter-spacing: 4rpx;
+  text-align: center;
+  word-break: break-all;
+}
+
+.answer-display-text.placeholder {
+  font-size: 28rpx;
+  color: #666;
+}
+
+/* ==================== 自定义键盘 ==================== */
+
+.keyboard {
+  margin-bottom: 24rpx;
+  background-color: #0f3460;
+  border-radius: 16rpx;
+  padding: 24rpx;
+}
+
+.keyboard-row {
+  display: flex;
+  justify-content: space-between;
+  gap: 12rpx;
+  margin-bottom: 12rpx;
+}
+
+.keyboard-row:last-child {
+  margin-bottom: 0;
+}
+
+.key {
+  flex: 1;
+  height: 72rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: #16213e;
+  border: 2rpx solid #333;
+  border-radius: 12rpx;
+  transition: all 0.1s;
+}
+
+.key:active {
+  opacity: 0.8;
+  transform: scale(0.95);
+}
+
+.key-text {
+  font-size: 30rpx;
+  color: #fff;
+  font-weight: 600;
+}
+
+.key-delete {
+  background-color: #16213e;
+  border-color: #e94560;
+}
+
+.key-delete .key-text {
+  color: #e94560;
+}
+
+.key-delete-wide {
+  flex: 2;
+}
+
+.key-confirm {
+  background-color: #e94560;
+  border-color: #e94560;
+}
+
+.key-confirm .key-text {
+  color: #fff;
+}
+
+/* ==================== 提示信息 ==================== */
+
+.message-area {
+  margin-bottom: 24rpx;
+  text-align: center;
+}
+
+.message-text {
+  font-size: 30rpx;
+  font-weight: 600;
+}
+
+.message-text.normal {
+  color: #a0a0a0;
+}
+
+.message-text.success {
+  color: #00d9ff;
+}
+
+.message-text.error {
+  color: #e94560;
+}
+
+/* ==================== 底部按钮 ==================== */
+
+.footer {
+  margin-top: auto;
+  padding-bottom: 40rpx;
+}
+
+.btn-start {
+  width: 100%;
+  font-size: 34rpx;
+  padding: 32rpx 0;
+  background-color: #e94560;
+  color: #fff;
+  border-radius: 16rpx;
+  text-align: center;
+  line-height: 1;
+}
+
+.btn-start::after {
+  border: none;
+}
+
+.btn-start:active {
+  opacity: 0.8;
+}
+
+.btn-start[disabled] {
+  opacity: 0.6;
+}
