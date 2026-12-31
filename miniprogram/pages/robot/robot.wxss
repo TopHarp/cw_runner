@@ -14,30 +14,31 @@
 
 /* 速度控制 */
 .speed-card {
-  padding: 8rpx 24rpx;
+  padding: 4rpx 24rpx;
 }
 
 .speed-row {
   display: flex;
   justify-content: space-between;
   align-items: center;
-  margin-bottom: 8rpx;
 }
 
 .speed-label {
-  font-size: 28rpx;
+  font-size: 24rpx;
   color: #fff;
   font-weight: 600;
 }
 
 .speed-value {
-  font-size: 28rpx;
+  font-size: 24rpx;
   color: #e94560;
   font-weight: 600;
 }
 
 .speed-slider {
   width: 100%;
+  height: 36rpx;
+  margin: 0;
 }
 
 .title {
